@@ -138,6 +138,16 @@ nav .bt{margin-top:16px;border:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 
 .shop-map{margin-top:34px;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh)}.shop-map iframe{display:block;width:100%;height:390px;border:0}.map-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px}.map-actions span{font-size:.9rem;color:var(--tx)}@media(max-width:640px){.shop-map iframe{height:300px}.map-actions{align-items:flex-start;flex-direction:column}}
+
+.gallery-section{background:#fff}
+.gallery-head{max-width:680px;margin-bottom:28px}.gallery-head .eyebrow{display:inline-block;color:var(--ac);font-size:.76rem;font-weight:800;letter-spacing:.14em;margin-bottom:10px}.gallery-head .lead{color:var(--tx);max-width:620px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery-card{margin:0;overflow:hidden;border:1px solid var(--bd);border-radius:16px;background:#fff;box-shadow:var(--sh)}
+.gallery-card img{display:block;width:100%;height:300px;object-fit:cover;transition:transform .45s ease}
+.gallery-card:hover img{transform:scale(1.035)}
+.gallery-card figcaption{padding:14px 16px;font-weight:750;color:var(--ink);font-size:.94rem}
+@media(max-width:820px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-card img{height:260px}}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}.gallery-card img{height:auto;max-height:440px;object-fit:cover}}
 </style>
 </head>
 <body>
@@ -163,7 +173,7 @@ nav .bt{margin-top:16px;border:0}
 <a class="lg" href="#inicio" aria-label="DR Manutenção de Veículos Elétricos, início"><svg class="hl" role="img" aria-label="Logo DR" viewBox="0 0 640 640"><use href="#logo"/></svg></a>
 <button class="mb" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#oficina">Nossa oficina</a><a href="#contato">Contato</a>
+<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#galeria">Veículos atendidos</a><a href="#sobre">Sobre</a><a href="#oficina">Nossa oficina</a><a href="#contato">Contato</a>
 <a class="bt p sm" data-wa="geral" href="https://wa.me/5521994936093" target="_blank" rel="noopener">SOLICITAR ATENDIMENTO</a>
 </nav>
 </div>
@@ -210,6 +220,13 @@ nav .bt{margin-top:16px;border:0}
 <div class="w">
 <h2 class="rv">Conheça nossos serviços.</h2>
 <div class="gr g2" id="srv"></div>
+</div>
+</section>
+
+<section id="galeria" class="gallery-section">
+<div class="w">
+<div class="gallery-head rv"><span class="eyebrow">NOSSO TRABALHO</span><h2>Veículos que passam pela DR.</h2><p class="lead">Confira alguns veículos elétricos atendidos, montados e preparados pela nossa equipe.</p></div>
+<div class="gallery-grid" id="vehicle-gallery"></div>
 </div>
 </section>
 
@@ -333,6 +350,19 @@ const $ = id => document.getElementById(id);
 
 $("dif").innerHTML = DIF.map((d, i) => '<article class="cd rv"><div class="n">' + ic(d[0]) + '<b>0' + (i + 1) + '</b></div><h3>' + d[1] + '</h3><p>' + d[2] + '</p></article>').join("");
 $("srv").innerHTML = SRV.map(s => '<article class="cd sv rv"><div class="im">' + ic(s[0]) + '</div><div class="bd"><h3>' + s[1] + '</h3><p>' + s[2] + '</p><a class="bt p" data-wa="' + s[3] + '" href="#" target="_blank" rel="noopener">CONSULTAR PELO WHATSAPP</a></div></article>').join("");
+const VEHICLES = [
+  ["images/01-manutencao-scooter-oficina.webp","Manutenção de scooter elétrica"],
+  ["images/02-estrutura-oficina-dr.webp","Nossa oficina e estrutura"],
+  ["images/03-montagem-veiculo-eletrico.webp","Montagem de veículo elétrico"],
+  ["images/04-scooter-eletrica-vermelha.webp","Scooter elétrica"],
+  ["images/05-bicicleta-eletrica-cinza.webp","Bicicleta elétrica"],
+  ["images/06-scooter-eletrica-cesto.webp","Scooter elétrica com cesto"],
+  ["images/07-bicicleta-eletrica-preta.webp","Bicicleta elétrica modelo fat"],
+  ["images/08-bicicleta-eletrica-fat-tire.webp","Bicicleta elétrica fat tire"],
+  ["images/09-scooter-eletrica-ibike.webp","Scooter elétrica iBike"]
+];
+$("vehicle-gallery").innerHTML = VEHICLES.map(([src,alt]) => '<figure class="gallery-card rv"><img src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async"><figcaption>'+alt+'</figcaption></figure>').join("");
+
 $("stp").innerHTML = STP.map((s, i) => '<article class="cd rv"><div class="dot">0' + (i + 1) + '</div><h3>' + s[0] + '</h3><p>' + s[1] + '</p></article>').join("");
 $("zn").innerHTML = ZN.map(z => '<div class="cd">' + ic("pin") + '<div><h3>' + z + '</h3><p>Consulte a disponibilidade na sua região.</p></div></div>').join("");
 
