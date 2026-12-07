@@ -163,7 +163,7 @@ nav .bt{margin-top:16px;border:0}
 <a class="lg" href="#inicio" aria-label="DR Manutenção de Veículos Elétricos, início"><svg class="hl" role="img" aria-label="Logo DR" viewBox="0 0 640 640"><use href="#logo"/></svg></a>
 <button class="mb" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#atendimento">Área de atendimento</a><a href="#contato">Contato</a>
+<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#oficina">Nossa oficina</a><a href="#contato">Contato</a>
 <a class="bt p sm" data-wa="geral" href="https://wa.me/5521994936093" target="_blank" rel="noopener">SOLICITAR ATENDIMENTO</a>
 </nav>
 </div>
@@ -220,11 +220,11 @@ nav .bt{margin-top:16px;border:0}
 </div>
 </section>
 
-<section id="atendimento">
+<section id="oficina">
 <div class="w ar">
 <div class="rv">
 <h2>Venha até nossa oficina no Rio Comprido.</h2>
-<p class="lead">Levamos praticidade até você. Consulte a disponibilidade de atendimento na sua região.</p>
+<p class="lead">O atendimento principal acontece presencialmente na nossa oficina. Se precisar, consulte também a disponibilidade de atendimento domiciliar.</p>
 <div class="gr" id="zn"></div>
 </div>
 <svg class="mp rv" viewBox="0 0 320 280" role="img" aria-label="Mapa estilizado com as regiões atendidas: Zona Norte, Centro e Zona Sul">
@@ -253,7 +253,7 @@ nav .bt{margin-top:16px;border:0}
 <section class="cta dk" id="chamada">
 <div class="w">
 <h2 class="rv">Precisa de manutenção no seu veículo elétrico?</h2>
-<p class="lead rv">Fale diretamente com Daniel e consulte a disponibilidade de atendimento para seu veículo.</p>
+<p class="lead rv">Fale diretamente com Daniel, tire suas dúvidas e combine a visita à oficina. Atendimento domiciliar sob consulta.</p>
 <a class="bt p" data-wa="geral" href="https://wa.me/5521994936093" target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg>FALAR COM UM ESPECIALISTA</a>
 </div>
 </section>
@@ -312,7 +312,7 @@ const wa = k => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG[
 const ic = n => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
 
 const DIF = [
-  ["home","Atendimento domiciliar","Receba atendimento diretamente na sua residência, sem precisar transportar seu veículo."],
+  ["tool","Oficina física","Atendimento presencial para montagem, revisão e manutenção no Rio Comprido."],
   ["zap","Especialização elétrica","Serviços voltados à manutenção de bicicletas, scooters e veículos elétricos."],
   ["shield","Praticidade","Mais comodidade para resolver as necessidades do seu veículo elétrico."],
   ["user","Atendimento personalizado","Entre em contato diretamente para explicar sua necessidade e consultar a disponibilidade do serviço."]
@@ -324,9 +324,9 @@ const SRV = [
   ["sc","SCOOTERS E MOTOS ELÉTRICAS","Manutenção e assistência para scooters e motos elétricas na oficina.","scooter"]
 ];
 const STP = [
-  ["Entre em contato","Envie uma mensagem pelo WhatsApp e explique o que seu veículo precisa."],
-  ["Combine o atendimento","Informe seu endereço, modelo do veículo e disponibilidade para consultar o atendimento."],
-  ["Atendimento domiciliar","Após a confirmação, o profissional realiza o atendimento diretamente no local combinado."]
+  ["Fale com a oficina","Entre em contato pelo WhatsApp e informe o modelo do seu veículo e o serviço necessário."],
+  ["Combine a visita","Confirme com a equipe o melhor horário para levar seu veículo à oficina."],
+  ["Atendimento na oficina","Leve seu veículo à oficina no Rio Comprido para avaliação, montagem ou manutenção. Atendimento domiciliar sob consulta."]
 ];
 const ZN = ["Zona Sul","Zona Norte","Centro"];
 const $ = id => document.getElementById(id);
