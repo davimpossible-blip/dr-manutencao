@@ -386,6 +386,7 @@ const WORK = [
 ];
 $("work-gallery").innerHTML = WORK.map(([src,alt],i) => '<figure class="gallery-card rv'+(i===3?' portrait-card':'')+'"><img src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async"><figcaption>'+alt+'</figcaption></figure>').join("");
 const lightbox = $("gallery-lightbox"), lightboxImage = $("gallery-lightbox-image"), lightboxClose = $("gallery-lightbox-close");
+if (!lightbox || !lightboxImage || !lightboxClose) console.error("Galeria: elementos de ampliação não encontrados.");
 document.querySelectorAll("#vehicle-gallery img, #work-gallery img").forEach(img => {
   img.addEventListener("click", () => {
     lightboxImage.src = img.src;
