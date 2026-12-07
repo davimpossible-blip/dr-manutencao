@@ -326,6 +326,10 @@ nav .bt{margin-top:16px;border:0}
 
 <a class="fw" data-wa="geral" href="https://wa.me/5521994936093" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg class="ic"><use href="#i-msg"/></svg></a>
 
+<div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button type="button" id="gallery-lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
+  <img id="gallery-lightbox-image" src="" alt="">
+</div>
 <script>
 // ===== CONFIGURAÇÃO =====
 const WHATSAPP = "5521994936093";
@@ -422,9 +426,6 @@ if ("IntersectionObserver" in window) {
 } else els.forEach(el => el.classList.add("in"));
 </script>
 
-<div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-  <button type="button" id="gallery-lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
-  <img id="gallery-lightbox-image" src="" alt="">
-</div>
+
 </body>
 </html>
