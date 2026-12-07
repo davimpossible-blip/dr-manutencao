@@ -173,7 +173,7 @@ nav .bt{margin-top:16px;border:0}
 <a class="lg" href="#inicio" aria-label="DR Manutenção de Veículos Elétricos, início"><svg class="hl" role="img" aria-label="Logo DR" viewBox="0 0 640 640"><use href="#logo"/></svg></a>
 <button class="mb" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#galeria">Veículos atendidos</a><a href="#sobre">Sobre</a><a href="#oficina">Nossa oficina</a><a href="#contato">Contato</a>
+<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#galeria">Veículos atendidos</a><a href="#oficina-trabalho">A oficina</a><a href="#sobre">Sobre</a><a href="#oficina">Nossa oficina</a><a href="#contato">Contato</a>
 <a class="bt p sm" data-wa="geral" href="https://wa.me/5521994936093" target="_blank" rel="noopener">SOLICITAR ATENDIMENTO</a>
 </nav>
 </div>
@@ -227,6 +227,13 @@ nav .bt{margin-top:16px;border:0}
 <div class="w">
 <div class="gallery-head rv"><span class="eyebrow">NOSSO TRABALHO</span><h2>Veículos que passam pela DR.</h2><p class="lead">Confira alguns veículos elétricos atendidos, montados e preparados pela nossa equipe.</p></div>
 <div class="gallery-grid" id="vehicle-gallery"></div>
+</div>
+</section>
+
+<section class="alt" id="oficina-trabalho">
+<div class="w">
+<div class="gallery-head rv"><span class="eyebrow">POR DENTRO DA DR</span><h2>Oficina, cuidado e experiência.</h2><p class="lead">Conheça um pouco do espaço, dos serviços e do profissional por trás dos atendimentos.</p></div>
+<div class="gallery-grid" id="work-gallery"></div>
 </div>
 </section>
 
@@ -351,17 +358,22 @@ const $ = id => document.getElementById(id);
 $("dif").innerHTML = DIF.map((d, i) => '<article class="cd rv"><div class="n">' + ic(d[0]) + '<b>0' + (i + 1) + '</b></div><h3>' + d[1] + '</h3><p>' + d[2] + '</p></article>').join("");
 $("srv").innerHTML = SRV.map(s => '<article class="cd sv rv"><div class="im">' + ic(s[0]) + '</div><div class="bd"><h3>' + s[1] + '</h3><p>' + s[2] + '</p><a class="bt p" data-wa="' + s[3] + '" href="#" target="_blank" rel="noopener">CONSULTAR PELO WHATSAPP</a></div></article>').join("");
 const VEHICLES = [
-  ["images/01-manutencao-scooter-oficina.webp","Manutenção de scooter elétrica"],
-  ["images/02-estrutura-oficina-dr.webp","Nossa oficina e estrutura"],
-  ["images/03-montagem-veiculo-eletrico.webp","Montagem de veículo elétrico"],
-  ["images/04-scooter-eletrica-vermelha.webp","Scooter elétrica"],
-  ["images/05-bicicleta-eletrica-cinza.webp","Bicicleta elétrica"],
-  ["images/06-scooter-eletrica-cesto.webp","Scooter elétrica com cesto"],
-  ["images/07-bicicleta-eletrica-preta.webp","Bicicleta elétrica modelo fat"],
-  ["images/08-bicicleta-eletrica-fat-tire.webp","Bicicleta elétrica fat tire"],
-  ["images/09-scooter-eletrica-ibike.webp","Scooter elétrica iBike"]
+  ["images/01-scooter-eletrica-vermelha.webp","Scooter elétrica Ducati"],
+  ["images/02-scooter-eletrica-cinza.webp","Scooter elétrica com assento duplo"],
+  ["images/03-scooter-eletrica-cesto.webp","Scooter elétrica com cesto dianteiro"],
+  ["images/04-bicicleta-eletrica-preta.webp","Bicicleta elétrica — vista traseira"],
+  ["images/05-bicicleta-eletrica-fat-tire.webp","Bicicleta elétrica fat tire"],
+  ["images/06-scooter-eletrica-ibike.webp","Scooter elétrica iBike"]
 ];
 $("vehicle-gallery").innerHTML = VEHICLES.map(([src,alt]) => '<figure class="gallery-card rv"><img src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async"><figcaption>'+alt+'</figcaption></figure>').join("");
+
+const WORK = [
+  ["images/01-manutencao-em-andamento.webp","Manutenção e reparos"],
+  ["images/02-oficina-dr.webp","Nossa oficina"],
+  ["images/03-montagem-de-veiculo.webp","Montagem e preparação"],
+  ["images/04-profissional-dr-ilustracao.webp","Profissional especializado"]
+];
+$("work-gallery").innerHTML = WORK.map(([src,alt]) => '<figure class="gallery-card rv"><img src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async"><figcaption>'+alt+'</figcaption></figure>').join("");
 
 $("stp").innerHTML = STP.map((s, i) => '<article class="cd rv"><div class="dot">0' + (i + 1) + '</div><h3>' + s[0] + '</h3><p>' + s[1] + '</p></article>').join("");
 $("zn").innerHTML = ZN.map(z => '<div class="cd">' + ic("pin") + '<div><h3>' + z + '</h3><p>Consulte a disponibilidade na sua região.</p></div></div>').join("");
